@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Christmas Gift For You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Mouse+Memoirs&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#c8102e; --deep-red:#7d0a1c; --green:#0b6b3a; --gold:#f5c542; --cream:#fff7e6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:
+      radial-gradient(circle at 20% 20%, #1b5e3b 0, transparent 40%),
+      radial-gradient(circle at 80% 80%, #8c0f26 0, transparent 45%),
+      #0d2b1d;
+    display:flex;justify-content:center;align-items:center;
+    overflow:hidden;font-family:'Quicksand',sans-serif;
+  }
+
+  /* ---------- Fairy lights across the top ---------- */
+  .lights{position:fixed;top:0;left:0;right:0;height:46px;z-index:30;pointer-events:none;
+    display:flex;justify-content:space-around;}
+  .lights::before{content:"";position:absolute;top:6px;left:-5%;right:-5%;height:20px;
+    border-bottom:3px solid #1a1a1a;border-radius:0 0 50% 50%/0 0 100% 100%;}
+  .bulb{width:12px;height:18px;border-radius:50% 50% 55% 55%;margin-top:14px;position:relative;
+    animation:twinkle 1.6s infinite ease-in-out;}
+  .bulb:nth-child(4n+1){background:#ff3b3b;box-shadow:0 0 12px 4px #ff3b3b}
+  .bulb:nth-child(4n+2){background:#ffd23f;box-shadow:0 0 12px 4px #ffd23f;animation-delay:.4s}
+  .bulb:nth-child(4n+3){background:#3bff7a;box-shadow:0 0 12px 4px #3bff7a;animation-delay:.8s}
+  .bulb:nth-child(4n+4){background:#4db8ff;box-shadow:0 0 12px 4px #4db8ff;animation-delay:1.2s}
+  @keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.9)}}
+
+  /* ---------- Snow ---------- */
+  #snow{position:fixed;inset:0;z-index:20;pointer-events:none}
+
+  /* ---------- Stage (the photo page) ---------- */
+  .stage{
+    position:relative;
+    width:min(100vw, 75vh);
+    aspect-ratio:1086/1448;
+    background:#cfd6dc url("myaok.png") center/cover no-repeat;
+    container-type:inline-size;
+    box-shadow:0 0 0 6px var(--gold), 0 0 0 12px var(--red), 0 0 60px rgba(0,0,0,.6);
+    border-radius:10px;overflow:hidden;
+    transition:filter .6s;
+  }
+  .stage.dim{filter:brightness(.45) blur(2px)}
+
+  /* 90s Christmas title text */
+  .invite{
+    position:absolute;top:4.5%;left:0;right:0;text-align:center;padding:0 4%;
+    font-family:'Mountains of Christmas','Brush Script MT',cursive;font-weight:700;
+    font-size:9.2cqw;line-height:1;letter-spacing:.02em;
+    color:#fff;
+    -webkit-text-stroke:.5cqw var(--deep-red);
+    paint-order:stroke fill;
+    text-shadow:
+      .6cqw .6cqw 0 var(--green),
+      1.1cqw 1.1cqw 0 var(--gold),
+      0 0 3cqw rgba(255,255,255,.8);
+    transform:rotate(-3deg);
+    animation:bob 3s ease-in-out infinite;
+    transition:opacity .5s, transform .5s;
+    z-index:5;
+  }
+  .invite span{display:block}
+  .invite .small{font-size:6.6cqw;margin-top:1.2cqw;color:var(--gold);-webkit-text-stroke:.45cqw var(--deep-red);}
+  @keyframes bob{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-1deg) translateY(1cqw)}}
+  .stage.opened .invite{opacity:0;transform:translateY(-20px) scale(.9)}
+
+  /* The clickable gift sitting right on top of the gift in the photo */
+  .gift{
+    position:absolute;left:21%;top:67%;width:62%;height:33%;
+    background:transparent;border:0;cursor:pointer;border-radius:12px;z-index:6;
+    -webkit-tap-highlight-color:transparent;
+    outline:none;
+  }
+  .gift::before{
+    content:"";position:absolute;inset:6% 4% 4% 4%;border-radius:14px;
+    box-shadow:0 0 0 0 rgba(245,197,66,.85);
+    animation:pulse 1.8s infinite;
+  }
+  .gift:hover::before,.gift:focus-visible::before{background:rgba(255,230,140,.18)}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(245,197,66,.85)}
+    70%{box-shadow:0 0 0 3.5cqw rgba(245,197,66,0)}
+    100%{box-shadow:0 0 0 0 rgba(245,197,66,0)}
+  }
+  .gift .tap{
+    position:absolute;left:50%;top:-4%;transform:translateX(-50%);
+    background:var(--red);color:#fff;font-family:'Mouse Memoirs',sans-serif;
+    font-size:5cqw;padding:.4cqw 3cqw;border-radius:99px;border:.5cqw solid var(--gold);
+    white-space:nowrap;animation:bob2 1.2s ease-in-out infinite;
+  }
+  @keyframes bob2{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-1.2cqw)}}
+  .gift.shake{animation:shake .6s}
+  @keyframes shake{
+    0%,100%{transform:rotate(0)}
+    15%{transform:rotate(-6deg) scale(1.04)}
+    30%{transform:rotate(6deg) scale(1.06)}
+    45%{transform:rotate(-5deg) scale(1.08)}
+    60%{transform:rotate(5deg) scale(1.1)}
+    80%{transform:rotate(-2deg) scale(1.12)}
+  }
+  .stage.opened .gift{pointer-events:none}
+  .stage.opened .gift .tap{display:none}
+
+  /* ---------- Popup overlay ---------- */
+  .overlay{
+    position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:18px;
+    padding:16px 16px 16px 30px;background:rgba(10,20,15,.55);
+    opacity:0;visibility:hidden;transition:opacity .4s, visibility .4s;
+  }
+  .overlay.show{opacity:1;visibility:visible}
+
+  /* ---------- The flip book ---------- */
+  .book{
+    position:relative;width:min(440px,88vw);
+    perspective:1800px;
+    transform:translateY(120px) scale(.2) rotate(-12deg);opacity:0;
+  }
+  .overlay.show .book{animation:popOpen .9s cubic-bezier(.2,1.2,.3,1) forwards}
+  @keyframes popOpen{
+    0%{transform:translateY(160px) scale(.15) rotate(-14deg);opacity:0}
+    60%{transform:translateY(-14px) scale(1.06) rotate(2deg);opacity:1}
+    100%{transform:translateY(0) scale(1) rotate(0);opacity:1}
+  }
+  .pages{
+    position:relative;height:min(64vh,480px);
+    border-radius:6px 16px 16px 6px;
+    box-shadow:0 0 0 4px var(--gold), 0 20px 60px rgba(0,0,0,.6);
+  }
+  /* book spine */
+  .pages::before{
+    content:"";position:absolute;left:-16px;top:-4px;bottom:-4px;width:20px;z-index:4;
+    background:linear-gradient(90deg,#3d0510,var(--deep-red) 60%,#a31229);
+    border-radius:10px 0 0 10px;box-shadow:inset -2px 0 4px rgba(0,0,0,.4);
+  }
+
+  /* Page = column: scrolling text area on top, fixed footer at bottom */
+  .page{
+    position:absolute;inset:0;border-radius:4px 16px 16px 4px;
+    background:
+      repeating-linear-gradient(45deg, rgba(200,16,46,.05) 0 14px, rgba(11,107,58,.05) 14px 28px),
+      var(--cream);
+    border:6px double var(--red);
+    padding:18px 14px 0 20px;text-align:center;color:#3a2a1e;
+    display:flex;flex-direction:column;overflow:hidden;
+  }
+  .page.under{z-index:1}
+  .page::after{ /* soft shade near the spine */
+    content:"";position:absolute;left:0;top:0;bottom:0;width:26px;pointer-events:none;
+    background:linear-gradient(90deg,rgba(0,0,0,.14),transparent);
+  }
+
+  /* Text area: takes all space above the footer, scrolls on its own */
+  .content{
+    flex:1 1 auto;min-height:0;
+    display:flex;flex-direction:column;
+    overflow-y:auto;overflow-x:hidden;
+    padding:4px 10px 8px 4px;
+    scrollbar-width:thin;
+    scrollbar-color:var(--red) transparent;
+    overscroll-behavior:contain;
+  }
+  .content .inner{margin:auto 0}  /* centers when short, scrolls when long */
+  .content::-webkit-scrollbar{width:6px}
+  .content::-webkit-scrollbar-track{background:rgba(200,16,46,.10);border-radius:99px;margin:6px 0}
+  .content::-webkit-scrollbar-thumb{background:var(--red);border-radius:99px}
+
+  /* Footer: always visible, never overlaps text */
+  .foot{
+    flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+    padding:8px 0 10px;margin-top:4px;
+    border-top:2px dotted rgba(200,16,46,.35);
+    position:relative;z-index:5;
+  }
+  .foot .left{justify-self:start}
+  .foot .right{justify-self:end}
+
+  /* the turning leaf */
+  .leaf{
+    position:absolute;inset:0;z-index:2;
+    transform-origin:left center;transform-style:preserve-3d;
+    transition:transform 1s cubic-bezier(.55,.05,.25,1), opacity .2s 0s;
+  }
+  .leaf.flipped{
+    transform:rotateY(-180deg);opacity:0;pointer-events:none;
+    transition:transform 1s cubic-bezier(.55,.05,.25,1), opacity .25s .75s;
+  }
+  .leaf .front,.leaf .back{
+    position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  }
+  .leaf .back{
+    transform:rotateY(180deg);border-radius:16px 4px 4px 16px;
+    background:linear-gradient(270deg,#efe2c3,#f8eed6);
+    border:6px double var(--red);
+  }
+
+  .page .holly{font-size:38px;margin-bottom:2px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+  .page h1{
+    font-family:'Mountains of Christmas',cursive;font-size:clamp(34px,8vw,46px);
+    color:var(--red);text-shadow:2px 2px 0 var(--gold);margin-bottom:14px;
+  }
+  .page p{font-size:clamp(15px,3.8vw,18px);line-height:1.65;font-weight:500}
+  .page .sign{font-family:'Mountains of Christmas',cursive;font-size:30px;color:var(--green);margin-top:18px}
+  .page .deco{font-size:30px;letter-spacing:8px;margin-bottom:14px}
+
+  .turn{
+    background:var(--red);color:#fff;border:2px solid var(--gold);
+    font-family:'Mouse Memoirs',sans-serif;font-size:20px;letter-spacing:.04em;
+    border-radius:99px;padding:3px 16px;cursor:pointer;
+    box-shadow:0 3px 8px rgba(0,0,0,.35);
+  }
+  .turn:hover{background:var(--deep-red)}
+  .turn.next{animation:nudge 1.3s ease-in-out infinite}
+  @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+  .pageno{font-size:12px;color:#8a6a4a;letter-spacing:.15em;pointer-events:none}
+
+  /* Now playing */
+  .music{
+    display:flex;align-items:center;gap:12px;justify-content:center;
+    background:linear-gradient(90deg,var(--green),#0f8a4c);color:#fff;
+    border-radius:99px;padding:10px 18px;border:2px solid var(--gold);
+    opacity:0;transition:opacity .6s .5s;
+  }
+  .overlay.show .music{opacity:1}
+  .eq{display:flex;gap:3px;align-items:flex-end;height:20px}
+  .eq i{display:block;width:4px;background:var(--gold);border-radius:2px;animation:eq 1s infinite ease-in-out;height:100%}
+  .eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}.eq i:nth-child(4){animation-delay:.6s}
+  .music.paused .eq i{animation-play-state:paused}
+  @keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+  .music .txt{text-align:left;line-height:1.2}
+  .music small{display:block;font-size:11px;opacity:.85;letter-spacing:.12em;text-transform:uppercase}
+  .music b{font-size:15px}
+  .music button{
+    background:var(--gold);color:var(--deep-red);border:0;border-radius:50%;
+    width:32px;height:32px;font-size:14px;cursor:pointer;font-weight:700;
+  }
+
+  .close{
+    position:absolute;top:-14px;right:-12px;width:36px;height:36px;border-radius:50%;z-index:6;
+    border:2px solid var(--red);background:#fff;color:var(--red);font-size:18px;cursor:pointer;font-weight:700;
+    box-shadow:0 3px 8px rgba(0,0,0,.4);
+  }
+  .close:hover{background:var(--red);color:#fff}
+
+  /* Confetti */
+  .confetti{position:fixed;top:-20px;z-index:50;pointer-events:none;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
+</style>
+</head>
+<body>
+
+<!-- Fairy lights -->
+<div class="lights" id="lights"></div>
+
+<!-- Snow -->
+<canvas id="snow"></canvas>
+
+<!-- Page 1: the cat + gift -->
+<main class="stage" id="stage">
+  <h2 class="invite">
+    <span>A gift for you,</span>
+    <span class="small">please open it</span>
+  </h2>
+
+  <button class="gift" id="gift" aria-label="Open your gift">
+    <span class="tap">🎁 tap me!</span>
+  </button>
+</main>
+
+<!-- Popup: flip-book letter -->
+<div class="overlay" id="overlay" aria-hidden="true">
+
+  <div class="book" role="dialog" aria-label="Christmas letter">
+    <button class="close" id="close" aria-label="Close letter">✕</button>
+
+    <div class="pages">
+
+      <!-- Page 2 (revealed after the flip) -->
+      <section class="page under" id="page2">
+        <div class="content">
+          <div class="inner">
+            <div class="deco">❄ 🎁 ❄</div>
+            <p>I hope you get to rest, laugh, and enjoy every moment with the people you love. Wishing you great season this year</p>
+            <div class="sign">Fet Boki ❤</div>
+          </div>
+        </div>
+        <footer class="foot">
+          <button class="turn prev left" id="prev">◀ Back</button>
+          <span class="pageno">2 / 2</span>
+          <span class="right"></span>
+        </footer>
+      </section>
+
+      <!-- Page 1 (the leaf that turns) -->
+      <div class="leaf" id="leaf">
+        <section class="page front">
+          <div class="content">
+            <div class="inner">
+              <div class="holly">🎄</div>
+              <h1>Merry Christmas Hooman!</h1>
+              <p>I hope this year has been a great run and truly breathtaking for you. Did you accomplish a lot this year? I'm sure you did. Congratulations on all the dreams you've realized and the milestones you've hit, wishing you even more blessings and good fortune ahead.</p>
+            </div>
+          </div>
+          <footer class="foot">
+            <span class="left"></span>
+            <span class="pageno">1 / 2</span>
+            <button class="turn next right" id="next">Turn page ▶</button>
+          </footer>
+        </section>
+        <div class="back"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="music" id="music">
+    <div class="eq"><i></i><i></i><i></i><i></i></div>
+    <div class="txt">
+      <small>♪ Now Playing</small>
+      <b id="songTitle"></b>
+    </div>
+    <button id="toggle" aria-label="Pause or play music">❚❚</button>
+  </div>
+</div>
+
+<audio id="audio" loop preload="auto"></audio>
+
+<script>
+/* =====================================================
+   EDIT THESE TWO LINES TO CHOOSE YOUR MUSIC
+   ===================================================== */
+const SONG_TITLE = "Manaygon si Boki";   // shown while the letter is open
+const SONG_FILE  = "Boki.mp3";                   // put your audio file beside this HTML file
+/* ===================================================== */
+
+const $ = id => document.getElementById(id);
+const stage = $('stage'), gift = $('gift'), overlay = $('overlay'),
+      audio = $('audio'), musicBox = $('music'), toggle = $('toggle'),
+      leaf = $('leaf');
+
+$('songTitle').textContent = SONG_TITLE;
+audio.src = SONG_FILE;
+
+/* Fairy lights */
+(function(){
+  const box = $('lights');
+  const n = Math.ceil(window.innerWidth / 38);
+  for(let i=0;i<n;i++){ const b=document.createElement('div'); b.className='bulb'; box.appendChild(b); }
+})();
+
+/* Open the gift */
+let opened = false;
+gift.addEventListener('click', () => {
+  if(opened) return;
+  opened = true;
+  gift.classList.add('shake');
+  // start music inside the click so browsers allow it
+  audio.play().then(()=>setPaused(false)).catch(()=>setPaused(true));
+  setTimeout(() => {
+    stage.classList.add('opened','dim');
+    overlay.classList.add('show');
+    overlay.setAttribute('aria-hidden','false');
+    burst();
+  }, 650);
+});
+
+/* Flip the page */
+function flip(toPage2){
+  leaf.classList.toggle('flipped', toPage2);
+  // reset scroll position of the page being revealed
+  document.querySelectorAll('.content').forEach(c => c.scrollTop = 0);
+}
+$('next').addEventListener('click', () => flip(true));
+$('prev').addEventListener('click', () => flip(false));
+
+/* Close letter */
+function closeLetter(){
+  overlay.classList.remove('show');
+  overlay.setAttribute('aria-hidden','true');
+  stage.classList.remove('dim');
+  setTimeout(() => flip(false), 400);
+}
+$('close').addEventListener('click', closeLetter);
+overlay.addEventListener('click', e => { if(e.target === overlay) closeLetter(); });
+document.addEventListener('keydown', e => {
+  if(!overlay.classList.contains('show')) return;
+  if(e.key === 'Escape') closeLetter();
+  if(e.key === 'ArrowRight') flip(true);
+  if(e.key === 'ArrowLeft') flip(false);
+});
+
+/* Swipe to flip on touch screens (horizontal swipes only, so vertical scrolling still works) */
+let sx = null, sy = null;
+overlay.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+overlay.addEventListener('touchend', e => {
+  if(sx === null) return;
+  const dx = e.changedTouches[0].clientX - sx;
+  const dy = e.changedTouches[0].clientY - sy;
+  if(Math.abs(dx) > Math.abs(dy) * 1.5){
+    if(dx < -50) flip(true);
+    if(dx > 50) flip(false);
+  }
+  sx = sy = null;
+});
+
+/* Music toggle */
+function setPaused(p){
+  musicBox.classList.toggle('paused', p);
+  toggle.textContent = p ? '▶' : '❚❚';
+}
+toggle.addEventListener('click', () => {
+  if(audio.paused){ audio.play().then(()=>setPaused(false)).catch(()=>{}); }
+  else { audio.pause(); setPaused(true); }
+});
+
+/* Confetti burst */
+function burst(){
+  const colors = ['#c8102e','#f5c542','#0b6b3a','#ffffff','#4db8ff'];
+  for(let i=0;i<70;i++){
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random()*100 + 'vw';
+    c.style.width = 6 + Math.random()*8 + 'px';
+    c.style.height = 10 + Math.random()*10 + 'px';
+    c.style.background = colors[i % colors.length];
+    c.style.animationDuration = 2.2 + Math.random()*2.2 + 's';
+    c.style.animationDelay = Math.random()*.5 + 's';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(), 5500);
+  }
+}
+
+/* Snowfall */
+(function(){
+  const cv = $('snow'), ctx = cv.getContext('2d');
+  let w, h, flakes = [];
+  function resize(){ w = cv.width = innerWidth; h = cv.height = innerHeight; }
+  resize(); addEventListener('resize', resize);
+  for(let i=0;i<110;i++) flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*3,s:.5+Math.random()*1.5,d:Math.random()*Math.PI*2});
+  (function draw(){
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle = 'rgba(255,255,255,.9)';
+    flakes.forEach(f=>{
+      f.y += f.s; f.d += .01; f.x += Math.sin(f.d)*.6;
+      if(f.y > h){ f.y = -5; f.x = Math.random()*w; }
+      ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  })();
+})();
+</script>
+</body>
+</html>
